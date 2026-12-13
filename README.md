@@ -13,7 +13,7 @@ It tests whether AI-92 prices jump in the cities whose refinery is stopped for r
 | | |
 |---|---|
 | **Problem** | Drivers, farms and trucking firms face sudden AI-92 price jumps, fuel sold only with coupons (North Kazakhstan, Oct 2025) and emergency gasoline imports from Russia during refinery repairs (2023, 2024). |
-| **Bottleneck** | **The refining step.** 3 KMG refineries, about 17 Mt/year, no spare plant. Each stops for about 1 month most years, and its zone has no backup. |
+| **Bottleneck** | **The refining step during planned repair stops.** 3 KMG refineries at **99% / 91% / 95%** utilization in 2024 (KMG Annual Report), no spare plant. When one stops for about a month, the others cover only about 44% of the lost gasoline (Pairs 4–5). |
 | **H1** | In months when the refinery serving a city's zone is in repair, the AI-92 price in that city rises faster than in normal months. |
 | **H0** | The average monthly AI-92 price change is the same in repair months and normal months (Welch t-test, 2,564 city-months). |
 | **Result** | **H0 rejected.** Repair months: **+1.32%** vs +0.48% a month (**+0.85 p.p.**, p < 0.001, Cohen d = 0.31). Jumps of 2% or more: **21.4%** vs 12.3% of city-months (chi-square = 14.4, p < 0.001: H0 rejected). The month after a repair: +1.90% vs +0.43%. Competing reason (distance): not robust (p = 0.27 on city averages). |
@@ -32,12 +32,93 @@ It tests whether AI-92 prices jump in the cities whose refinery is stopped for r
 | Robust 1: summer diesel m/m | repair: +2.35% | normal: +0.69% | +1.66 p.p. | < 0.0001 | H0 rejected |
 | Robust 2: zone-month averages (n = 35 + 380) | repair: +1.14% | normal: +0.49% | +0.65 p.p. | 0.23 | H0 not rejected |
 | Robust 3: month after a repair | +1.90% | +0.43% | +1.47 p.p. | < 0.0001 | H0 rejected |
+| **Pair 4** (bonus): running refinery output ÷ its normal, Welch | another plant down: 1.131× (n=67) | none down: 1.034× (n=306) | +0.097 (≈ +12 kt/month per plant) | 0.010 | **H0 rejected** |
+| Pair 4, Atyrau + Pavlodar only | 1.166× (n=43) | 1.034× (n=204) | +0.132 | 0.010 | H0 rejected |
+| **Pair 5** (bonus): national gasoline output ÷ its normal, Welch | repair month: 0.875× (n=33) | normal: 1.073× (n=97) | −0.199, d = −1.61 | < 0.0001 | **H0 rejected** |
 
 **How to read this honestly.** The repair effect is clear at city-month level, in two different tests, and for both gasoline and diesel.
 It is not significant when cities are averaged into zone-months, because then there are only 35 repair zone-months.
 So the effect is real but the evidence is moderate, not overwhelming.
 Distance from the refinery adds a small steady premium at city-month level, but this does not hold on city averages. Logistics is not the main cause.
 Full numbers: [`results_summary.csv`](results_summary.csv).
+
+## Original Bottleneck Discovery: bonus analysis
+
+**Original bottleneck:** throughput capacity at the **refining stage during planned repair stops (ППР)** at KazMunayGas's three domestic refineries.
+The refineries run at 91–99% utilization and there is no spare plant. Full analysis: `analysis.ipynb`, section 8. Hypotheses: addendum in [`hypotheses.md`](hypotheses.md), committed before Pairs 4–5 were run.
+
+![bonus process map](process_map_bonus.png)
+
+### How we chose it: 4 KMG candidates compared
+
+| Candidate | Stage | Public evidence | Real testable data? | Different from brief examples? | Verdict |
+|---|---|---|---|---|---|
+| **A. Refining capacity during repair stops** | Refining (KMG owns and operates Atyrau 99.5%, Pavlodar 100%, Shymkent 49.7%) | KMG Annual Report 2024, Ministry of Energy, 9 news sources (see `sources.md`) | **Yes:** stat.gov.kz monthly output by refinery region + prices, 2014–2026 | **Yes:** a capacity loss at a fixed processing step; the brief has no refinery or maintenance-capacity example | **Selected** |
+| B. CPC export terminal (moorings) | Export transport | Strong (Interfax, Reuters, Bloomberg: output −480 kt after the Nov 2025 attacks) | Partly (monthly output by region) | **No:** close to the brief's "Border and customs: goods wait at one crossing or one route". Also operated by CPC, KMG holds 19% | Rejected |
+| C. Sour-gas handling capacity (Kashagan, Karachaganak) | Associated gas processing and reinjection | Strong (S&P Global; KMG AR2022 quoted on Orenburg intake) | **No:** no public monthly gas-processing data; would need simulation | Yes | Rejected: not testable with real data; fields operated by NCOC and KPO, KMG holds 16.88% and 10% |
+| D. Mature-field decline (Ozenmunaigas) | Upstream production | Medium (KMG CEO, KMG reports, KASE release) | Weak (annual figures only) | **No:** the brief's Kazatomprom card already lists "output falling at old wells" | Rejected |
+
+### Why A is not one of the brief's examples
+
+The brief's categories are: key input runs short, asset turnaround, last-mile delivery, cost squeeze, approvals, screening errors, scarce skilled people, missing information, short time window, customer service queue, stock-outs, border and customs.
+Our constraint is none of these:
+- The input (crude oil) is plentiful.
+- Nothing waits for paperwork, people, customs or a queue.
+- Empty pumps (stock-outs) are only the symptom at the end of the chain.
+
+The constraint is that **one fixed processing step loses most of its capacity for about a month**, and the rest of the system cannot absorb it.
+The closest brief category is "asset turnaround" (machines waiting between jobs). But that is about mobile assets idling between tasks, not about a continuous plant losing throughput.
+
+### Evidence: facts vs interpretation
+
+| Documented fact (source) | Our interpretation |
+|---|---|
+| 2024 utilization: Atyrau **99%**, Pavlodar **91%**, Shymkent **95%** (KMG AR2024, pp. 86–87) | Little slack to replace a stopped plant |
+| 2024 repairs: Atyrau Oct, Pavlodar Jun–Jul, Shymkent Mar–Apr; "production was increased at other refineries" (KMG AR2024, pp. 88–89) | A claim we can test with output data (Pair 4) |
+| KMG imported **19,135 t AI-92** in Oct–Nov 2024 "to cover the gasoline deficit" (KMG AR2024, pp. 92–93) | Domestic refining could not cover demand during the Oct 2024 stop |
+| Ministry plans repairs so that several plants never stop at once (Inbusiness.kz, 11.05.2026); the 2026 Pavlodar repair was postponed to keep fuel flowing (Lada.kz, 24.08.2026) | The ministry manages the refining stage as the constraint |
+| Expansion plans: Shymkent 6→12 Mt, a 4th refinery (Ministry of Energy; Kapital.kz) | "Elevate" step already under way |
+| AI-92 coupons in North Kazakhstan (Tengrinews, 31.10.2025); imports during the Shymkent repair (NUR.KZ, 01.07.2023) | Market symptoms of the constraint |
+
+### Process map (bonus)
+
+Crude oil in (plentiful) → **primary distillation → secondary units [BOTTLENECK: planned stop, output falls to 10–60% of normal]** → product tanks (reserves run down) → rail/truck → filling stations (price jumps, coupons).
+
+### Possible causes (MECE) and the most plausible one
+
+1. **No spare refining capacity** (plants at 91–99%, no 4th refinery): **most plausible.** It is backed by KMG's utilization figures and by Pairs 4–5.
+2. The length and frequency of repairs (annual cycle; the move to 3-year cycles is incomplete).
+3. Too small product reserves built before each stop.
+4. Import channel limits (Russian export bans, rail logistics).
+
+### Hypotheses and results (pre-registered)
+
+- **Pair 4.** Independent variable: another refinery down (1/0). Dependent variable: running refinery output ÷ its 12-month median. Sample: 373 refinery-months. Welch t-test, α = 0.05.
+  - **H1:** output differs when another plant is down.
+  - **H0:** output is the same.
+  - **Result: H0 rejected (p = 0.010).** Running plants make **1.13×** vs 1.03× their normal. KMG's "increased production at other refineries" is supported.
+- **Pair 5.** Independent variable: any refinery down. Dependent variable: national gasoline output ÷ its 12-month median. Sample: 130 months. Welch t-test.
+  - **H0:** the same in repair months and normal months.
+  - **Result: H0 rejected (p < 0.001).** National output is **0.875×** vs 1.073× normal.
+- **Combined (descriptive):** over 33 repair months the stopped plants lost about 2,660 kt. National output fell about 1,480 kt. The other plants covered only about **44%** of the loss.
+- **Business reading:** the compensation is real but partial. The rest of the gap reaches drivers as imports, coupons and the price jumps found in Pairs 1–2. That is a binding constraint.
+
+### Goldratt's 5 steps for KMG
+
+1. **Identify:** refining capacity during repair stops (this analysis).
+2. **Exploit:** never stop two plants in the same quarter; shorten stops; finish the move to 3-year repair cycles; schedule stops in low-demand months.
+3. **Subordinate:** time reserves, rail swaps and import contracts to the repair calendar. Build stocks for the stop month **and the month after**, where the price shock is largest.
+4. **Elevate:** Shymkent 6→12 Mt and Pavlodar 6→9 Mt expansions, and the 4th refinery.
+5. **Repeat:** once refining has slack, the next constraint is likely product logistics to far regions (Pair 3 shows a small distance premium).
+
+**A/B check of the fix:** apply the pre-stocking rule in one zone first. H0: the national output ratio and the AI-92 price change in repair months are the same before and after the rule, compared against a zone without it.
+
+### Limits
+
+- The Shymkent series is a residual (stat.gov.kz hides it).
+- The 60% rule catches the deepest month of each stop, not every day of it. KMG's reported 2024–2025 stops are all flagged except a short catalyst change.
+- Repairs cluster in summer and autumn.
+- All data is real. **No simulated data is used anywhere in this repo.**
 
 ## Files
 
@@ -53,6 +134,9 @@ Full numbers: [`results_summary.csv`](results_summary.csv).
 | [`process_map.png`](process_map.png) | Process map with the bottleneck marked |
 | [`data_dictionary.csv`](data_dictionary.csv) | Column name, meaning, type, unit, allowed range, missing-value code |
 | [`fig_refinery_output.png`](fig_refinery_output.png) | Refinery output with detected repair months |
+| [`data_refinery_month.csv`](data_refinery_month.csv) | Bonus: 408 refinery-months (output, 12-month median, ratio, own/other repair flags) |
+| [`data_national_month.csv`](data_national_month.csv) | Bonus: 130 national months (output ratio, any repair, volumes lost and covered) |
+| [`process_map_bonus.png`](process_map_bonus.png) · [`fig_bonus_result.png`](fig_bonus_result.png) | Bonus: refinery-level process map; Pairs 4–5 chart |
 | `raw_sources/` | Original API answers (JSON) with the exact query and download date |
 | `fetch_data.py` · `make_reports.py` | Re-download the data · rebuild the two PDFs from the notebook results |
 

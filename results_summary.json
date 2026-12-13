@@ -91,6 +91,46 @@
   "Cohen d": 0.535,
   "decision": "H0 rejected"
  },
+ "Pair 4: running plants' output ratio, other plant down vs not": {
+  "group A": "other plant down",
+  "n A": 67.0,
+  "mean A": 1.131,
+  "group B": "no other plant down",
+  "n B": 306.0,
+  "mean B": 1.034,
+  "difference A-B": 0.097,
+  "t": 2.632,
+  "p-value": 0.010145253860494977,
+  "Cohen d": 0.431,
+  "decision": "H0 rejected"
+ },
+ "Pair 4 robustness: Atyrau + Pavlodar only": {
+  "group A": "other plant down",
+  "n A": 43.0,
+  "mean A": 1.166,
+  "group B": "no other plant down",
+  "n B": 204.0,
+  "mean B": 1.034,
+  "difference A-B": 0.132,
+  "t": 2.658,
+  "p-value": 0.010431553994991913,
+  "Cohen d": 0.55,
+  "decision": "H0 rejected"
+ },
+ "Pair 5: national output ratio, repair month vs not": {
+  "group A": "a refinery down",
+  "n A": 33.0,
+  "mean A": 0.875,
+  "group B": "no refinery down",
+  "n B": 97.0,
+  "mean B": 1.073,
+  "difference A-B": -0.199,
+  "t": -7.663,
+  "p-value": 4.5457720920433753e-10,
+  "Cohen d": -1.61,
+  "decision": "H0 rejected",
+  "covered_share_of_lost_volume": 0.445
+ },
  "meta": {
   "rows_clean": 2805,
   "cols_clean": 24,
@@ -100,6 +140,24 @@
    "Pavlodar": 14,
    "Shymkent": 10
   },
-  "period": "2014-01 .. 2026-06"
+  "period": "2014-01 .. 2026-06",
+  "pair4_ci_ratio": [
+   0.0238,
+   0.1709
+  ],
+  "pair4_ci_kt": [
+   2.9,
+   20.8
+  ],
+  "typical_plant_median_kt": 121.7,
+  "pair5_ci_ratio": [
+   -0.2509,
+   -0.1468
+  ],
+  "rows_refinery_month": 408,
+  "rows_national_month": 130,
+  "bonus_repair_months": 33,
+  "bonus_lost_kt": 2658.2,
+  "bonus_national_shortfall_kt": 1476.5
  }
 }

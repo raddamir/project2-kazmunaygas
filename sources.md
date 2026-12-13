@@ -18,6 +18,7 @@ City and refinery coordinates (used for distance and zone) are public map positi
 
 | # | Title | Publisher | Date | URL | What it shows |
 |---|---|---|---|---|---|
+| 0 | **Годовой отчет АО НК «КазМунайГаз» за 2024 год: Операционная деятельность, Переработка** (primary source for the bonus) | KazMunayGas (official) | 2025 | https://ar2024.kmg.kz/pdf/ar/ru/strategic-report_operating-review_downstream.pdf | **pp. 86–87:** design capacity Atyrau 5.5, Pavlodar 6.0, Shymkent 6.0 Mt/yr; **2024 utilization 99%, 91%, 95%**. **pp. 88–89:** 2024 repairs (Atyrau Oct, Pavlodar Jun–Jul, Shymkent Mar–Apr); "stocks were built and production was increased at other refineries" (tested as Pair 4). **pp. 90–91:** planned 2025 repairs (Atyrau capital repair Sep–Nov, Pavlodar Jun–Jul, Shymkent catalyst change Feb). **pp. 92–93:** "to cover the gasoline deficit on the domestic market", KMG was instructed to import AI-92 and imported **19,135 t** in Oct–Nov 2024. |
 | 1 | Итоги модернизации НПЗ в 2010–2019 годы | Ministry of Energy RK (gov.kz) | – | https://www.gov.kz/memleket/entities/energo/press/article/details/557 | 3 refineries with **17 Mt/year** total capacity after modernization; planned expansion of Shymkent 6→12 Mt and Atyrau secondary capacity. Capacity is the limit. |
 | 2 | В Казахстане расписали график ремонтов НПЗ | Inbusiness.kz | 11.05.2026 | https://inbusiness.kz/ru/news/v-kazahstane-raspisali-grafik-remontov-npz | The Ministry plans repairs so that several large plants **never stop at once**, and repairs are timed around sowing season. The ministry itself treats refinery stops as a market risk. |
 | 3 | На месяц остановят работу Павлодарского НПЗ | Sputnik Kazakhstan | 21.05.2025 | https://ru.sputnik.kz/20250521/na-mesyats-ostanovyat-rabotu-pavlodarskogo-npz--53729819.html | Pavlodar refinery stops from **18 June to 17 July 2025**; it builds gasoline and diesel stocks in advance. We used this to check our repair-month rule. |
@@ -29,6 +30,21 @@ City and refinery coordinates (used for distance and zone) are public map positi
 | 9 | Казахстан планирует поставлять топливо в Центральную Азию к 2030 году | Kapital.kz | 2026 | https://kapital.kz/economic/153945/kazahstan-planiruet-postavlyat-toplivo-v-centralnuyu-aziyu-k-2030-godu.html | Expansion of existing refineries and a **4th refinery** are planned to fully supply the domestic market. |
 | 10 | На Шымкентском НПЗ начались ремонтные работы | Kapital.kz (citing KMG) | – | https://kapital.kz/economic/146288/na-shymkentskom-npz-nachalis-remontnye-raboty.html | During a Shymkent repair, shipments come only **from reserves built in advance**. |
 | 11 | Argus Рынок Каспия, № 42 | Argus Media | 22.10.2025 | https://view.argusmedia.com/rs/584-BUW-606/images/Argus_Caspian_Markets_2025_10_22.pdf | Retail price caps on AI-92 and diesel were removed on 30 Jan 2025, and prices were frozen again from 16 Oct 2025. Used in the bias check: price rules hide shortages. |
+
+## D. Other KMG bottleneck candidates we investigated (not selected; see README, bonus section)
+
+| Candidate | Source | Publisher, date | URL | Documented fact |
+|---|---|---|---|---|
+| CPC export terminal (moorings) | Kazakhstan still assessing budget impact of Nov attacks on CPC infrastructure | Interfax, 15.12.2025 | https://interfax.com/newsroom/top-stories/115298/ | Kazakhstan lost 480,000 t of oil output after attacks on CPC infrastructure |
+| CPC export terminal | Kazakhstan reduces oil shipments via CPC in Dec 2025… | Interfax, 14.01.2026 | https://interfax.com/newsroom/top-stories/115592/ | KMG holds 19% of CPC (Kazakhstan 20.75% in total); volumes redirected to China and Atyrau–Samara |
+| CPC export terminal | Kazakhstan's oil output slumps as exports curbed by damaged terminal | Baird Maritime (Reuters), Dec 2025 | https://www.bairdmaritime.com/shipping/ports/kazakhstans-oil-output-slumps-as-exports-curbed-by-damaged-terminal | CPC carries Tengiz, Karachaganak and Kashagan crude to Novorossiysk; output fell when moorings were out |
+| Sour-gas handling capacity (Kashagan, Karachaganak) | Uncertainty, tension shroud Kazakhstan's Kashagan oil expansion | S&P Global, 12.08.2024 | https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/081224-uncertainty-tension-shroud-kazakhstans-kashagan-oil-expansion | Gas processing and injection capacity is the main concern for raising Kashagan output; Karachaganak reinjected 57% of its gas in 2023 |
+| Sour-gas handling capacity | Nostrum offers processing alternative for giant Kazakh oil field Karachaganak | S&P Global, 02.06.2023 | https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/060223-nostrum-offers-processing-alternative-for-giant-kazakh-oil-field-karachaganak | Cites KMG's 2022 annual report: unstable, limited intake of Karachaganak gas at Orenburg (Russia) hurts liquids output |
+| Mature-field decline (Ozenmunaigas) | Глава «КазМунайГаз»: В последние годы добыча нефти на предприятии «Озенмунайгаз» снижается | Lada.kz, 04.03.2024 | https://www.lada.kz/aktau_news/society/120112-glava-kazmunaygaz-v-poslednie-gody-dobycha-nefti-na-predpriyatii-ozenmunaygaz-snizhaetsya.html | KMG's CEO: Ozenmunaigas output has been falling; a field rehabilitation project was started |
+| Mature-field decline | Годовой отчет КМГ 2020: Добыча нефти на операционных активах | KazMunayGas, 2021 | https://ar2020.kmg.kz/pdf/ar/ru/strategic-report_operating_upstream_oil-production.pdf | Mostly mature fields; idle wells 495 / 462 / 616 in 2018 / 2019 / 2020 |
+| Mature-field decline | KMG production results 2025 (press release on KASE) | KazMunayGas via KASE, 27.02.2026 | https://kase.kz/files/emitters/KMGZ/kmgz_relizs_270226_1.pdf | Ozenmunaigas 5,079 kt (−0.4%); output keeps declining at mature fields |
+
+S&P Global and Bloomberg pages answer automated checks with HTTP 403 (paywall or bot block). They open in a normal browser.
 
 ## C. Method
 

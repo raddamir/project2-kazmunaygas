@@ -52,12 +52,14 @@ def memo():
     r1 = R["Robust 1: summer diesel m/m, repair vs normal"]
     meta = R["meta"]
     n1 = int(p1["n A"] + p1["n B"])
+    p4 = R["Pair 4: running plants' output ratio, other plant down vs not"]
+    p5 = R["Pair 5: national output ratio, repair month vs not"]
 
     doc = SimpleDocTemplate(str(HERE / "memo.pdf"), pagesize=A4, leftMargin=13 * mm, rightMargin=13 * mm,
-                            topMargin=10 * mm, bottomMargin=8 * mm, title="Memo - KazMunayGas refining bottleneck",
+                            topMargin=8 * mm, bottomMargin=6 * mm, title="Memo - KazMunayGas refining bottleneck",
                             author="Rad Damir")
-    body = style(8.6, lead=10.9)
-    lab = style(8.6, bold=True, color=RED, lead=10.9)
+    body = style(8.1, lead=10.0)
+    lab = style(8.1, bold=True, color=RED, lead=10.0)
     s = []
     s.append(Paragraph("When one refinery stops, its whole zone pays: the refining bottleneck at KazMunayGas", style(14, True, lead=17)))
     s.append(Paragraph("DA Project 2, Task 2 · Rad Damir · Group 01-N · December 2026 · real data: stat.gov.kz (Taldau), "
@@ -68,9 +70,9 @@ def memo():
          "Kazakhstan produces plenty of crude oil, but drivers, farms and trucking firms still face sudden AI-92 price jumps, "
          "fuel sold only with coupons (North Kazakhstan, Oct 2025) and emergency imports of gasoline from Russia during refinery repairs (2023, 2024)."),
         ("Bottleneck",
-         "<b>The refining step.</b> Three KazMunayGas refineries (Atyrau, Pavlodar, Shymkent), about 17 Mt/year in total, no spare plant. "
-         "Each stops for about a month most years. Its zone has no backup, so it lives off stocks and imports. "
-         "In 2026 a planned Pavlodar repair was even postponed to keep fuel flowing."),
+         "<b>The refining step during planned repair stops.</b> Three KMG refineries (Atyrau 5.5, Pavlodar 6.0, Shymkent 6.0 Mt/yr) ran at "
+         "<b>99%, 91% and 95%</b> utilization in 2024 (KMG Annual Report 2024). There is no spare plant. Each stops for about a month most years, "
+         "and in Oct–Nov 2024 KMG had to import 19,135 t of AI-92 to cover the deficit."),
         ("H1",
          "In months when the refinery serving a city's zone is in repair, the AI-92 price in that city rises faster than in normal months."),
         ("H0",
@@ -85,6 +87,13 @@ def memo():
          f"Pair 3, the competing reason (distance from refinery): far cities pay +{p3['difference A-B']:.2f} p.p. more at city-month level (H0 rejected), "
          f"but on city averages H0 is not rejected (p = {p3c['p-value']:.2f}). So distance is not the main cause. "
          f"Limit: with only {int(r2['n A'])} repair zone-months, the zone-average test is not significant (p = {r2['p-value']:.2f})."),
+        ("Own bottleneck (bonus)",
+         f"Tested at the plants, not only at the pumps (Pairs 4–5, pre-registered). "
+         f"<b>Pair 4: H0 rejected</b> (p {p(p4['p-value'], 3)}): when one refinery stops, the others run at {p4['mean A']:.2f}× their normal vs {p4['mean B']:.2f}×, "
+         f"so KMG's claim that it raised output elsewhere is supported. <b>Pair 5: H0 rejected</b> (p {p(p5['p-value'])}): national gasoline output "
+         f"still falls to {p5['mean A']:.2f}× normal vs {p5['mean B']:.2f}×. Only about <b>{p5['covered_share_of_lost_volume']*100:.0f}%</b> of the lost volume is covered "
+         f"({meta['bonus_lost_kt']:,.0f} kt lost, {meta['bonus_national_shortfall_kt']:,.0f} kt national shortfall, {meta['bonus_repair_months']} repair months). "
+         "This is a binding capacity constraint, not a logistics, customs or queue problem."),
         ("Advice",
          "<b>1. Exploit</b> the refineries: never let two plants stop in the same quarter; move stops to low-demand months; finish the move to a 3-year repair cycle. "
          "<b>2. Subordinate</b> the chain to the repair calendar: fill zone depots and book rail swaps and imports 2 months <i>before</i> each stop "
@@ -93,21 +102,20 @@ def memo():
          "<b>Check the fix (A/B):</b> apply the pre-stocking rule in one zone first. "
          "H0: the average AI-92 price change in repair months is the same before and after the rule (vs a zone without it)."),
     ]
-    t = Table([[Paragraph(a, lab), Paragraph(b, body)] for a, b in rows], colWidths=[24 * mm, 160 * mm])
+    t = Table([[Paragraph(a, lab), Paragraph(b, body)] for a, b in rows], colWidths=[25 * mm, 159 * mm])
     t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -2), 0.4, colors.HexColor("#dddddd")),
-                           ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]))
+                           ("TOPPADDING", (0, 0), (-1, -1), 2.2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.2)]))
     s.append(t)
-    s.append(Spacer(1, 3))
-    img1 = Image(str(HERE / "fig_main_result.png"), width=112 * mm, height=38.5 * mm)
-    cap = Paragraph("<b>Main result.</b> Left: average AI-92 price change vs previous month (95% CI) in normal and repair months. "
-                    "Right: share of city-months with a jump of 2% or more.<br/><br/>Below: process map, bottleneck in red.<br/><br/>"
-                    "Full method, all tests and robustness checks: <b>analysis.ipynb</b>. Hypotheses committed to git before testing: <b>hypotheses.md</b>.",
-                    style(7.5, color=GREY, lead=9.5))
-    s.append(Table([[img1, cap]], colWidths=[114 * mm, 70 * mm], style=[("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))
-    s.append(Image(str(HERE / "process_map.png"), width=165 * mm, height=55 * mm))
     s.append(Spacer(1, 2))
+    img1 = Image(str(HERE / "fig_main_result.png"), width=91 * mm, height=31.5 * mm)
+    img2 = Image(str(HERE / "fig_bonus_result.png"), width=91 * mm, height=31.5 * mm)
+    s.append(Table([[img1, img2]], colWidths=[93 * mm, 93 * mm], style=[("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))
+    s.append(Paragraph("Left: Pairs 1–2 (prices; 95% CI). Right: Pairs 4–5 (refinery output vs normal). Below: process map, bottleneck in red; "
+                       "the refinery-level map is in process_map_bonus.png. All tests and robustness checks: analysis.ipynb. Hypotheses committed before testing: hypotheses.md.",
+                       style(6.8, color=GREY, lead=8.2)))
+    s.append(Image(str(HERE / "process_map.png"), width=138 * mm, height=46 * mm))
     src = ("<b>Sources.</b> Data: stat.gov.kz Taldau, index 703115 (fuel prices by city) and 701608 (output by region), taldau.stat.gov.kz/ru/Api/Dev. "
-           "Evidence: Ministry of Energy, refinery modernization results (gov.kz/memleket/entities/energo/press/article/details/557); "
+           "Evidence: KMG Annual Report 2024, downstream section, pp. 86–93 (ar2024.kmg.kz/pdf/ar/ru/strategic-report_operating-review_downstream.pdf); Ministry of Energy, refinery modernization results (gov.kz/memleket/entities/energo/press/article/details/557); "
            "Inbusiness.kz, 11.05.2026, repair schedule set so plants do not stop together (inbusiness.kz/ru/news/v-kazahstane-raspisali-grafik-remontov-npz); "
            "Sputnik Kazakhstan, 21.05.2025, Pavlodar stop 18 Jun – 17 Jul 2025 (ru.sputnik.kz/20250521/na-mesyats-ostanovyat-rabotu-pavlodarskogo-npz--53729819.html); "
            "NUR.KZ, 01.07.2023, AI-95 imports from Russia due to Shymkent repair (nur.kz/nurfin/economy/2027137); "
@@ -125,7 +133,7 @@ def data_note():
                             topMargin=9 * mm, bottomMargin=7 * mm, title="Data note - KazMunayGas refining bottleneck",
                             author="Rad Damir")
     h = style(8.2, True, lead=10, space=1)
-    b = style(7.2, lead=8.9, space=2.5)
+    b = style(6.9, lead=8.4, space=2)
     s = [Paragraph("Data note: AI-92 prices and refinery output, Kazakhstan 2014–2026", style(12.5, True, lead=15)),
          Paragraph(f"Rad Damir · 01-N · data_clean.csv: {meta['rows_clean']:,} rows × {meta['cols_clean']} columns, one row = one city × one month, "
                    f"{meta['cities']} cities, {meta['period']}. Downloaded 13 Dec 2026.", style(7.5, color=GREY, space=3)),
@@ -139,7 +147,7 @@ def data_note():
          Paragraph("2. What is in it (data dictionary)", h)]
     hdr = ["column", "meaning", "type", "unit", "allowed range", "missing-value code"]
     data = [hdr] + dd[["column", "meaning", "type", "unit", "allowed_range", "missing_value_code"]].values.tolist()
-    cs = style(5.9, lead=7)
+    cs = style(5.7, lead=6.6)
     data = [[Paragraph(str(x), cs) for x in r] for r in data]
     t = Table(data, colWidths=[34 * mm, 70 * mm, 15 * mm, 20 * mm, 26 * mm, 23 * mm], repeatRows=1)
     t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#eeeeee")), ("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#bbbbbb")),
@@ -164,7 +172,14 @@ def data_note():
                     "<b>towards «no difference»</b>. Planned repairs are prepared with stocks, which also weakens the signal. Nearest-refinery zones mix in deliveries "
                     "from other zones, which blurs the groups. City-months within one zone move together, so p-values at city-month level are optimistic. "
                     "The zone-month robustness check (not significant) shows this. Period 2014–2026 covers two devaluations and the 2025 deregulation.", b),
-          Paragraph("6. What the data must NOT be used for", h),
+          Paragraph("6. Bonus tables (same raw data, analysis.ipynb section 8)", h),
+          Paragraph(f"<b>data_refinery_month.csv</b> ({R['meta']['rows_refinery_month']} rows): date (month), refinery (Atyrau/Pavlodar/Shymkent), output_kt (gasoline, thousand t), "
+                    "median12_kt (median of previous 12 months), output_ratio (output/median, 0–3), own_down and other_down (0/1, empty = output hidden), "
+                    "measured_directly (0 = Shymkent residual). Jan 2014 – Nov 2025. "
+                    f"<b>data_national_month.csv</b> ({R['meta']['rows_national_month']} rows): national_kt, national_median12_kt, national_ratio, any_down, "
+                    "stopped_plants_shortfall_kt, national_shortfall_kt (thousand t). Jan 2015 – Nov 2025. Repair rule checked against KMG's own list of 2024–2025 repairs: "
+                    "every reported stop episode is flagged except a short catalyst change (Feb 2025).", b),
+          Paragraph("7. What the data must NOT be used for", h),
           Paragraph("Judging a single filling-station chain or a company's pricing; forecasting a city's future price; claims about villages or highways; "
                     "proving causality for one specific repair; any personal-level conclusion (the data has no personal data: no names, phones, IIN or addresses).", b)]
     doc.build(s)
