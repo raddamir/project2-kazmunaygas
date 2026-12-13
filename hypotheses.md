@@ -58,3 +58,44 @@ Significance level: **α = 0.05, two-sided.**
 - p < 0.05 → "H0 rejected": the difference is unlikely to be luck.
 - p ≥ 0.05 → "H0 not rejected": the difference could be luck.
 - We never write "proved".
+
+---
+
+# Addendum: bonus analysis (Pairs 4–5)
+
+**Added on 13 December 2026, after Pairs 1–3 were run but before Pairs 4–5 were run.**
+These pairs test the bottleneck **directly, at the refineries**, not through prices.
+They test a claim from KazMunayGas's Annual Report 2024 (downstream section): during repair stops, "production was increased at other refineries" («увеличено производство на других НПЗ»).
+If the other plants had real spare capacity, refining would not be the bottleneck.
+
+## Extra definitions
+
+| Term | Exact rule | Column (in `data_refinery_month.csv`) |
+|---|---|---|
+| Refinery-month | One of the 3 refineries (Atyrau, Pavlodar, Shymkent) in one month, Jan 2014 – Nov 2025 (after that Pavlodar is hidden) | `refinery`, `date` |
+| Output ratio | Gasoline output / that refinery's own median of the previous 12 months (same as in Pairs 1–2) | `output_ratio` |
+| Own repair month | Same 60% rule as before | `own_down` |
+| Other plant down | 1 if at least one of the **other two** refineries is in a repair month; 0 if both are normal; empty if unknown | `other_down` |
+| National ratio | National gasoline output / national median of the previous 12 months | `national_ratio` (in `data_national_month.csv`) |
+| Any plant down | 1 if at least one refinery is in a repair month | `any_down` |
+
+## Pair 4: do the other refineries make up the loss? (t-test)
+
+- **Independent variable:** `other_down` (1 vs 0). **Dependent variable:** `output_ratio`.
+- **Sample:** refinery-months where the refinery itself is running normally (`own_down = 0`).
+- **H1:** When another refinery is down, the running refineries produce a **different (KMG's claim: higher)** share of their normal output.
+- **H0:** The average `output_ratio` of running refineries is **the same** whether or not another refinery is down.
+- **Test:** Welch t-test, α = 0.05, two-sided. We also report the 95% confidence interval of the difference, turned into thousand tonnes per month.
+- **Business reading:** if H0 is not rejected and the confidence interval is small, the running plants have little room to compensate. That supports refining as the bottleneck. If H0 is rejected with a higher ratio, the plants do compensate, and we report what share of the lost volume they cover.
+- **Robustness:** the same test using only Atyrau and Pavlodar, whose output is measured directly (Shymkent is a residual).
+
+## Pair 5: does the loss reach the national total? (t-test)
+
+- **Independent variable:** `any_down` (1 vs 0). **Dependent variable:** `national_ratio`.
+- **Sample:** months Jan 2015 – Nov 2025 (a 12-month history is needed).
+- **H1:** National gasoline output, relative to normal, is **different (expected lower)** in months when a refinery is down.
+- **H0:** The average `national_ratio` is **the same** in months with and without a refinery repair.
+- **Test:** Welch t-test, α = 0.05, two-sided.
+- **Descriptive add-on (not a test):** share of the lost volume that is covered = 1 − (national shortfall / shortfall of the stopped plants), in thousand tonnes.
+
+The same rules apply: no changes after seeing results, all results reported, never "proved".
