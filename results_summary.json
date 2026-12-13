@@ -1,0 +1,105 @@
+{
+ "Pair 1: AI-92 m/m change, repair vs normal": {
+  "group A": "repair month",
+  "n A": 220.0,
+  "mean A": 1.325,
+  "group B": "normal month",
+  "n B": 2344.0,
+  "mean B": 0.477,
+  "difference A-B": 0.847,
+  "t": 3.634,
+  "p-value": 0.0003393869850819508,
+  "Cohen d": 0.307,
+  "decision": "H0 rejected"
+ },
+ "Pair 2: share of AI-92 jumps >=2%, repair vs normal": {
+  "group A": "repair month",
+  "n A": 220.0,
+  "mean A": 21.36,
+  "group B": "normal month",
+  "n B": 2344.0,
+  "mean B": 12.33,
+  "difference A-B": 9.03,
+  "t": null,
+  "chi2": 14.416,
+  "p-value": 0.00014658638758197341,
+  "Cramer V": 0.075,
+  "decision": "H0 rejected"
+ },
+ "Pair 3: AI-92 premium, far vs near cities": {
+  "group A": "far city",
+  "n A": 1358.0,
+  "mean A": -0.025,
+  "group B": "near city",
+  "n B": 1447.0,
+  "mean B": -0.668,
+  "difference A-B": 0.643,
+  "t": 8.187,
+  "p-value": 4.0349686113903027e-16,
+  "Cohen d": 0.31,
+  "decision": "H0 rejected"
+ },
+ "Pair 3 robustness: one average per city": {
+  "group A": "far city",
+  "n A": 10.0,
+  "mean A": 0.063,
+  "group B": "near city",
+  "n B": 10.0,
+  "mean B": -0.743,
+  "difference A-B": 0.806,
+  "t": 1.133,
+  "p-value": 0.27192539227103013,
+  "Cohen d": 0.507,
+  "decision": "H0 not rejected"
+ },
+ "Robust 1: summer diesel m/m, repair vs normal": {
+  "group A": "repair month",
+  "n A": 220.0,
+  "mean A": 2.349,
+  "group B": "normal month",
+  "n B": 2332.0,
+  "mean B": 0.686,
+  "difference A-B": 1.663,
+  "t": 5.071,
+  "p-value": 7.981462107624053e-07,
+  "Cohen d": 0.512,
+  "decision": "H0 rejected"
+ },
+ "Robust 2: zone-month averages, repair vs normal": {
+  "group A": "repair month",
+  "n A": 35.0,
+  "mean A": 1.139,
+  "group B": "normal month",
+  "n B": 380.0,
+  "mean B": 0.487,
+  "difference A-B": 0.652,
+  "t": 1.224,
+  "p-value": 0.22834096106321158,
+  "Cohen d": 0.242,
+  "decision": "H0 not rejected"
+ },
+ "Robust 3: month after repair vs other months": {
+  "group A": "month after repair",
+  "n A": 220.0,
+  "mean A": 1.902,
+  "group B": "other month",
+  "n B": 2342.0,
+  "mean B": 0.433,
+  "difference A-B": 1.469,
+  "t": 5.787,
+  "p-value": 2.216056862760028e-08,
+  "Cohen d": 0.535,
+  "decision": "H0 rejected"
+ },
+ "meta": {
+  "rows_clean": 2805,
+  "cols_clean": 24,
+  "cities": 20,
+  "repair_months": {
+   "Atyrau": 12,
+   "Pavlodar": 14,
+   "Shymkent": 10
+  },
+  "period": "2014-01 .. 2026-06"
+ }
+}

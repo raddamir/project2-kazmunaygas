@@ -1,0 +1,25 @@
+column,meaning,type,unit,allowed_range,missing_value_code
+date,First day of the month,date,-,2014-01-01 .. 2026-10-01,never missing
+year,Calendar year,integer,-,2014..2026,never missing
+month,Calendar month,integer,-,1..12,never missing
+season,Season of the month,categorical,-,winter/spring/summer/autumn,never missing
+city,City where prices are registered,categorical,-,20 cities,never missing
+region,"Region (oblast or city of republican status), 2026 borders",categorical,-,20 values,never missing
+zone_refinery,Nearest of the 3 large refineries (assumed supply zone),categorical,-,Atyrau/Pavlodar/Shymkent,never missing
+dist_to_refinery_km,Straight-line distance from city to its zone refinery,integer,km,"0..1,500",never missing
+far_from_refinery,1 if distance above the median of all cities,binary,-,0/1,never missing
+price_ai92,Retail price of AI-92 gasoline,float,tenge/litre,50..600,rows without it removed
+price_ai95,Retail price of AI-95/96 gasoline,float,tenge/litre,50..600,empty = not registered
+price_ai98,Retail price of AI-98 gasoline,float,tenge/litre,50..600,empty = not registered
+price_diesel_summer,Retail price of summer diesel,float,tenge/litre,50..600,empty = not registered
+price_diesel_winter,Retail price of winter diesel,float,tenge/litre,50..600,empty = not registered
+national_ai92,"Kazakhstan average AI-92 price, same month",float,tenge/litre,50..600,never missing
+ai92_mom_pct,"TARGET H0-1: % change of AI-92 price vs previous month, same city",float,%,-30..+30,empty = first month or gap
+ai92_jump,TARGET H0-2: 1 if ai92_mom_pct >= 2%,binary,-,0/1,empty when ai92_mom_pct empty
+ai92_premium_pct,"TARGET H0-3: city AI-92 price vs national, %",float,%,-30..+30,empty if national missing
+diesel_summer_mom_pct,% change of summer diesel price vs previous month,float,%,-30..+30,empty = no price
+zone_gasoline_output_kt,Motor gasoline output of the zone refinery,float,thousand t/month,0..250,empty = hidden by stat office
+zone_output_median12_kt,Median output of that refinery over previous 12 months,float,thousand t/month,0..250,empty = <6 months history
+zone_output_ratio,Output / 12-month median,float,ratio,0..3,empty if either part empty
+zone_refinery_down,1 if zone refinery output < 60% of its 12-month median (repair month),binary,-,0/1,empty if output hidden
+national_gasoline_output_kt,Kazakhstan total motor gasoline output,float,thousand t/month,150..700,never missing
