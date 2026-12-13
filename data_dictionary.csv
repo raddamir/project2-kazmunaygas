@@ -1,5 +1,5 @@
 column,meaning,type,unit,allowed_range,missing_value_code
-date,First day of the month,date,-,2014-01-01 .. 2026-10-01,never missing
+date,First day of the month (prices published up to Jun 2026 at download),date,-,2014-01-01 .. 2026-06-01,never missing
 year,Calendar year,integer,-,2014..2026,never missing
 month,Calendar month,integer,-,1..12,never missing
 season,Season of the month,categorical,-,winter/spring/summer/autumn,never missing
